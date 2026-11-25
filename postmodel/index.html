@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postmodel case study, Nikolaos Argyropoulos</title>
+<meta name="description" content="How I researched, tested and fixed Postmodel, a browser 3D viewer for sharing models without accounts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="bar">
+    <a class="home" href="../index.html">Nikolaos Argyropoulos</a>
+    <nav aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="cs-head">
+      <h1>Postmodel: send someone a 3D model, they just open it</h1>
+      <p class="lede">A browser 3D viewer I designed and built. You upload a model, then share a link or paste an embed code. The person on the other end needs no account and no software. This is how I checked it against other tools, tested it with people, and what I changed because of it.</p>
+      <div class="facts">
+        <div><span>My role</span>Founder, designer, researcher</div>
+        <div><span>When</span>2025 – now</div>
+        <div><span>Research</span>5 tools reviewed, 4 people tested</div>
+        <div><span>Built with</span>React, Three.js (WebGPU), AI-assisted coding</div>
+      </div>
+      <div class="tldr">
+        <div><h2>The gap</h2><p>Of five tools I scored, only Sketchfab was easy to use, and it charges for embeds and often asks viewers to sign up.</p></div>
+        <div><h2>What testing showed</h2><p>All 4 testers finished every task. All 4 said the texture upload button was the one thing to change.</p></div>
+        <div><h2>What I changed</h2><p>An upload button on every texture, camera controls that can't move parts by accident, and labels on every icon button.</p></div>
+      </div>
+      <p style="margin-top:20px"><a href="https://postmodel-nu.vercel.app">Open Postmodel</a></p>
+    </header>
+
+    <figure style="margin:0;border-bottom:1px solid var(--ink)">
+      <img src="../assets/img/editor-mesh-material.jpg" width="1600" height="794" alt="The Postmodel editor with a car model loaded. The scene list is on the left, the body paint part is selected and outlined, and its textures and colour are on the right.">
+    </figure>
+
+    <!-- 1 -->
+    <section class="section" aria-labelledby="s1">
+      <div class="margin"><span class="step-num" aria-hidden="true">1</span><h2 id="s1">The problem</h2></div>
+      <div class="body">
+        <p>If you work in 3D, sharing a model with someone who doesn't is annoying. You send a file they can't open, or a link that asks them to sign up first. If you want it on a website, the good embeds cost money and the free ones look unfinished.</p>
+        <p>I kept two kinds of people in mind, written up as personas:</p>
+        <blockquote>"I just want my client to open a link and see the model. That's it."
+          <cite>Marco, product designer, sends models to clients who don't use 3D software (persona)</cite></blockquote>
+        <blockquote>"I don't need a 3D editor. I need a drop-in embed that doesn't look like garbage."
+          <cite>Lena, front-end developer, wants a 3D model on a portfolio page (persona)</cite></blockquote>
+        <p>For both, I mapped their journey step by step and drew it out as storyboards, to see where they'd get stuck.</p>
+        <p><a href="storyboards.html">See the storyboards</a></p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="section" aria-labelledby="s2">
+      <div class="margin"><span class="step-num" aria-hidden="true">2</span><h2 id="s2">What's out there</h2></div>
+      <div class="body">
+        <p>I ran five tools from start to finish: upload a model, share it, then open it as the person receiving it. I scored each one from 1 to 5 against Nielsen's 10 usability rules (1 is a serious problem, 5 is as good as it gets).</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="muted" style="text-align:left;caption-side:bottom;font-size:14px;padding-top:8px">Overall is the average of all 10 rules. Two of the 10 shown separately because they were weak almost everywhere.</caption>
+            <thead>
+              <tr><th>Tool</th><th class="num">Overall</th><th class="num">Stops mistakes</th><th class="num">Uses plain words</th><th>What I saw</th></tr>
+            </thead>
+            <tbody>
+              <tr class="best"><td>Sketchfab</td><td class="num">3.6</td><td class="num">4</td><td class="num">3</td><td>Best in the group by far, but the embed is paid and viewing often needs an account.</td></tr>
+              <tr><td>3DViewerMax</td><td class="num">2.0</td><td class="num">2</td><td class="num">1</td><td>Opens many formats, which is good, but the screen is crowded and the shared view looks unpolished.</td></tr>
+              <tr><td>Polycam</td><td class="num">1.6</td><td class="num">1</td><td class="num">1</td><td>Made for its own phone app. Uploading your own files feels like an afterthought.</td></tr>
+              <tr><td>glb.ee</td><td class="num">1.5</td><td class="num">1</td><td class="num">3</td><td>No feedback while uploading or when it fails, and no controls once the model loads.</td></tr>
+              <tr><td>Modelo</td><td class="num">1.4</td><td class="num">1</td><td class="num">1</td><td>Several parts broken, errors you can't get out of. Looks abandoned.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Three things stood out. Four of the five did little to stop people making mistakes. Most used 3D jargon where plain words would do. And not one, Sketchfab included, scored above 2 out of 5 on keeping the screen clean.</p>
+        <p>So the gap was clear: something as easy as Sketchfab for the person opening the link, but free to embed, no account, and able to open the files 3D people actually export, including STEP from CAD.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="section" aria-labelledby="s3">
+      <div class="margin"><span class="step-num" aria-hidden="true">3</span><h2 id="s3">Designing it</h2></div>
+      <div class="body">
+        <p>I drew five wireframes covering the whole trip: the empty upload screen, the editor, moving a part, the share window, and the page the other person sees. Each choice went back to a stuck point from the journeys:</p>
+        <ul class="findings">
+          <li><strong>Upload comes first, sign-in second</strong>You can upload without an account. The supported file types are listed right on the upload area, because Lena's first question was "what formats does this support?"</li>
+          <li><strong>Share is always top right</strong>It never moves and never hides behind a menu.</li>
+          <li><strong>Say "no account needed" at the moment of sharing</strong>Marco's worry was "will this work on their end?". The share window answers it in plain words.</li>
+          <li><strong>The shared page is just the model</strong>No editor panels, nothing to mis-click. A short "drag to turn" hint shows on first load, then fades.</li>
+        </ul>
+        <p><a href="wireframes.html">See all five wireframes with notes</a></p>
+        <figure>
+          <img class="shot" src="../assets/img/embed-panel.jpg" width="1600" height="795" loading="lazy" alt="The embed panel open in the left sidebar, with width and height fields and the iframe code ready to copy.">
+          <figcaption>The embed panel in the working app. Set the size, copy the code, paste it into any page.</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="../assets/img/early-furniture.jpg" width="1600" height="592" loading="lazy" alt="An early version of Postmodel set up as a furniture planner, with a chair on an empty grid floor.">
+          <figcaption>Where it started: an early version built as a room and furniture planner, before it became a viewer for any model.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="section" aria-labelledby="s4">
+      <div class="margin"><span class="step-num" aria-hidden="true">4</span><h2 id="s4">Testing with people</h2></div>
+      <div class="body">
+        <p>On 5 August 2026 I tested the real, working app with four people in two groups. Two 3D professionals uploaded an FBX house, recoloured the walls and glass, and shared a link. Two front-end developers uploaded a GLB car, recoloured the paint, and copied the embed code. I timed each task, counted wrong clicks, wrote down what they said, and asked each person at the end for the one thing they'd change.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Person</th><th>Group</th><th class="num">Tasks finished</th><th class="num">Wrong clicks</th></tr></thead>
+            <tbody>
+              <tr><td>A1</td><td>3D professional, FBX house</td><td class="num">4 of 4</td><td class="num">1</td></tr>
+              <tr><td>A3</td><td>3D professional, FBX house</td><td class="num">4 of 4</td><td class="num">2</td></tr>
+              <tr><td>A2</td><td>Front-end developer, GLB car</td><td class="num">3 of 3</td><td class="num">3</td></tr>
+              <tr><td>A4</td><td>Front-end developer, GLB car</td><td class="num">3 of 3</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="model-slot" data-embed="https://postmodel-nu.vercel.app/app?embed=1#scene=JTVCJTdCJTIyaWQlMjIlM0ElMjJ1cGxvYWQtMTc5NTYyMDEwMTA2NCUyMiUyQyUyMmZpbGUlMjIlM0FudWxsJTJDJTIybmFtZSUyMiUzQSUyMnZpbGxhLmZieCUyMiUyQyUyMnNjYWxlJTIyJTNBJTdCJTIyeCUyMiUzQTElMkMlMjJ5JTIyJTNBMSUyQyUyMnolMjIlM0ExJTdEJTJDJTIybWF0ZXJpYWwlMjIlM0ElN0IlMjJjb2xvciUyMiUzQSUyMiUyM2NjY2NjYyUyMiUyQyUyMmdsYXNzJTIyJTNBMCUyQyUyMm1ldGFsbmVzcyUyMiUzQTAlMkMlMjJyb3VnaG5lc3MlMjIlM0EwLjUlMkMlMjJ0ZXh0dXJlVXJsJTIyJTNBbnVsbCUyQyUyMnRleHR1cmVTY2FsZSUyMiUzQTElMkMlMjJtZXNoTWF0ZXJpYWxzJTIyJTNBJTdCJTIyMCUyMiUzQSU3QiUyMm1ldGFsbmVzcyUyMiUzQTElMkMlMjJyb3VnaG5lc3MlMjIlM0EwLjM2JTdEJTJDJTIyMSUyMiUzQSU3QiUyMm1ldGFsbmVzcyUyMiUzQTAuNjYlMkMlMjJyb3VnaG5lc3MlMjIlM0EwLjM4JTdEJTJDJTIyMyUyMiUzQSU3QiUyMmdsYXNzJTIyJTNBMSUyQyUyMnJvdWdobmVzcyUyMiUzQTAuMTclN0QlMkMlMjI0JTIyJTNBJTdCJTIydGV4dHVyZVVybCUyMiUzQW51bGwlN0QlN0QlN0QlMkMlMjJwb3NpdGlvbiUyMiUzQSU1QjAlMkMwJTJDMCU1RCUyQyUyMnJvdGF0aW9uJTIyJTNBJTdCJTIyeCUyMiUzQTAlMkMlMjJ5JTIyJTNBMCUyQyUyMnolMjIlM0EwJTdEJTJDJTIyc291cmNlVXJsJTIyJTNBJTIyaHR0cHMlM0ElMkYlMkZ6dG4xeW96bXU5M2JrNDRrLnB1YmxpYy5ibG9iLnZlcmNlbC1zdG9yYWdlLmNvbSUyRnZpbGxhLXZGWUNDZ3Jac21FUmNOckQ1cklJY2QxWmdMRXpmai5mYnglMjIlMkMlMjJmaWxlRm9ybWF0JTIyJTNBJTIyZmJ4JTIyJTJDJTIyaW5zdGFuY2VJZCUyMiUzQSUyMnVwbG9hZC0xNzk1NjIwMTAxMDY0JTIyJTJDJTIycGFydFRyYW5zZm9ybXMlMjIlM0ElN0IlMjIzJTIyJTNBJTdCJTIycG9zaXRpb24lMjIlM0ElNUIyLjIzMzQ4MjUzNzg5ODMzOTYlMkMwJTJDLTEuMDk2MTc5MzIwMjUzODM4OCU1RCU3RCU3RCU3RCU1RA==">
+          <button type="button" class="btn">Open the study house in Postmodel</button>
+          <p class="muted">This is the actual model from the 3D professional tasks, running in a Postmodel embed. Drag to turn it.</p>
+        </div>
+        <p>Everyone finished every task without help. But finishing isn't the same as finding it easy, and the notes showed where it wasn't.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="section" aria-labelledby="s5">
+      <div class="margin"><span class="step-num" aria-hidden="true">5</span><h2 id="s5">What I found</h2></div>
+      <div class="body">
+        <ul class="findings">
+          <li><strong>Nobody could find the texture upload button</strong>
+            <span class="count">4 of 4</span> named it as the one thing they'd change. All <span class="count">6</span> wrong clicks in the whole study happened in the recolour task. People clicked the texture preview or the colour picker expecting it to upload, or went back and forth between sidebar tabs looking for it.</li>
+          <li><strong>Turning the camera kept moving parts of the model</strong>
+            <span class="count">3 of 4</span> ran into it. Left click both turned the camera and grabbed objects, so people moved walls without meaning to. One tester was used to turning with left click and only noticed after a while. It was worst for a Mac user, who also hit some wrong shortcuts.</li>
+          <li><strong>Sharing and embedding just worked</strong>
+            Everyone found the share or embed option within about 30 seconds, with no wrong clicks. The front-end developers told the link and the embed code apart straight away.</li>
+          <li><strong>Upload felt slow</strong>
+            On slower home connections, upload took minutes and there wasn't enough feedback while waiting.</li>
+        </ul>
+        <blockquote>"Is this the upload button?"<cite>A3, 3D professional</cite></blockquote>
+        <blockquote>"Do I need to upload something for this to happen?"<cite>A4, front-end developer, trying to change a colour</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="section" aria-labelledby="s6">
+      <div class="margin"><span class="step-num" aria-hidden="true">6</span><h2 id="s6">What I changed</h2></div>
+      <div class="body">
+        <p>I designed each fix in Figma, on top of screenshots of the real app, then built it into Postmodel. Every change goes back to something a tester did or said.</p>
+
+        <h3>Texture upload <span class="status live">Built</span></h3>
+        <p>Every texture slot (base colour, roughness, metalness, normal) now has its own upload button, right next to the preview people kept clicking. Clicking the preview works too, and you can drag an image straight onto a row. Before, only base colour could take an upload at all, so I also had to make the other three maps actually show on the model.</p>
+        <figure class="pair">
+          <img class="shot" src="../assets/img/redesign-textures.jpg" width="1236" height="618" loading="lazy" alt="The redesign in Figma: the material panel with an upload button beside each of the four texture slots.">
+          <img class="shot" src="../assets/img/built-textures.jpg" width="518" height="520" loading="lazy" alt="The built version in Postmodel: base colour, roughness, metalness and normal slots, each with a blue upload button.">
+          <figcaption>Left, the Figma design. Right, the same panel built in Postmodel.</figcaption>
+        </figure>
+
+        <h3>Camera and selection <span class="status live">Built</span></h3>
+        <p>Left click and drag now always turns the camera. Clicking a part only selects it. To move a part you switch on move mode, with the M key or the Move button on touch screens, and a label tells you it's on. A Controls button in the corner opens a panel listing every mouse action and key, so nobody has to guess.</p>
+        <figure>
+          <img class="shot" src="../assets/img/editor-house.jpg" width="1600" height="1152" loading="lazy" alt="Postmodel with the villa model from the study loaded and a wall selected. Bottom left is the Controls button, bottom right the Move and Walk buttons, and on the right the texture slots with upload buttons.">
+          <figcaption>The house from the study in the updated editor. Controls bottom left, Move and Walk bottom right.</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="../assets/img/built-controls.jpg" width="433" height="378" loading="lazy" style="max-width:min(433px,100%)" alt="The Controls panel. Navigation: left click and drag rotates the camera, right click or Shift and drag pans, scroll wheel zooms. Object interaction: click selects, M toggles move, Z toggles vertical movement, R shows the rotation panel.">
+          <figcaption>The Controls panel, built from my Figma component.</figcaption>
+        </figure>
+
+        <h3>Labels on icon buttons <span class="status live">Built</span></h3>
+        <p>From the journey maps: the render mode buttons were three dots with no names. Every button that only shows an icon now has a tooltip saying what it does, on hover, on keyboard focus, and on long press on a phone.</p>
+        <figure>
+          <img class="shot" src="../assets/img/built-tooltip.jpg" width="543" height="159" loading="lazy" style="max-width:min(543px,100%)" alt="A tooltip under the render mode buttons reading: Solid view, your materials with quick, simple lighting.">
+        </figure>
+
+        <h3>Also fixed</h3>
+        <ul class="findings">
+          <li><strong>Mac controls</strong>Ctrl and click pans like a right click, Shift and drag pans too, trackpad scroll and pinch zoom smoothly, and the panel shows Mac keys on a Mac.</li>
+          <li><strong>Upload feedback</strong>A progress bar with the file name and percentage from the first second, a note when a slow connection is the reason, and a plain error with a "Try again" button.</li>
+          <li><strong>One design system</strong>I moved the editor onto the colours and type scale from my Figma design system, so every new piece matches without guessing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="section" aria-labelledby="s7">
+      <div class="margin"><span class="step-num" aria-hidden="true">7</span><h2 id="s7">Next</h2></div>
+      <div class="body">
+        <ul class="findings">
+          <li><strong>Test again</strong>The same tasks with four new people, to see if the wrong clicks in the recolour task drop and nobody moves a wall by accident. That's the real proof the fixes worked.</li>
+          <li><strong>Preview as the receiver</strong>Let people see exactly what the other person will see before they send the link.</li>
+        </ul>
+        <p>The biggest lesson: testing the real app, not a clickable mock-up, showed problems no mock-up would have, like the camera fighting with selection. And because I build it myself, I could take each finding from Figma into the live app without handing it to anyone.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="next-prev" aria-label="More">
+    <a href="../index.html">Back to all work</a>
+    <a href="../index.html#contact">Get in touch</a>
+  </nav>
+
+  <footer class="foot">
+    <span>Nikolaos Argyropoulos, Patras, Greece</span>
+    <span>Built by hand, no template</span>
+  </footer>
+</div>
+<script>
+{ // Load the Postmodel embed only when asked, so the page stays fast and phones can still scroll
+  for (const slot of document.querySelectorAll('.model-slot')) {
+    const btn = slot.querySelector('button');
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = slot.dataset.embed; f.title = 'The house model from the usability study, in Postmodel';
+      f.allow = 'fullscreen'; f.className = 'model-frame';
+      slot.replaceChildren(f);
+    });
+  }
+}
+</script>
+</body>
+</html>

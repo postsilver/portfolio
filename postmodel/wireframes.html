@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=980">
+<title>Postmodel — Digital Wireframes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f2f1ed; color: #111; padding: 40px 32px; }
+
+  .doc-header { max-width: 900px; margin: 0 auto 40px; padding-bottom: 16px; border-bottom: 2px solid #111; display: flex; justify-content: space-between; align-items: flex-end; }
+  .doc-title { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+  .doc-rules { font-size: 10px; color: #666; line-height: 1.6; }
+  .doc-rules span { font-weight: 600; color: #333; }
+
+  .screen-section { max-width: 900px; margin: 0 auto 64px; }
+  .screen-label { margin-bottom: 14px; display: flex; align-items: baseline; gap: 12px; }
+  .screen-num { font-size: 10px; font-weight: 700; background: #111; color: #fff; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .screen-title { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+  .screen-desc { font-size: 11px; color: #777; }
+
+  /* Scale container */
+  .scale-outer { width: 900px; height: 562px; overflow: hidden; border: 1.5px solid #111; position: relative; }
+  .scale-inner { width: 1440px; height: 900px; transform: scale(0.625); transform-origin: top left; position: relative; }
+
+  /* Annotation overlay */
+  .ann { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #e0300a; color: white; font-size: 10px; font-weight: 700; font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; align-items: center; justify-content: center; z-index: 100; pointer-events: none; }
+  .ann-line { position: absolute; background: #e0300a; height: 1px; z-index: 99; pointer-events: none; }
+
+  /* Annotation legend */
+  .ann-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; margin-top: 12px; padding: 12px 16px; background: white; border: 1px solid #ddd; border-radius: 4px; }
+  .ann-item { display: flex; align-items: flex-start; gap: 8px; }
+  .ann-badge { flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%; background: #e0300a; color: white; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .ann-text { font-size: 10.5px; color: #333; line-height: 1.4; }
+  .ann-text strong { font-weight: 600; color: #111; }
+
+  /* ═══════════════════════════ WIREFRAME ELEMENTS ═══════════════════════════ */
+  .wf { background: white; width: 1440px; height: 900px; position: relative; overflow: hidden; }
+  .wf-nav { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: #111; display: flex; align-items: center; padding: 0 32px; justify-content: space-between; }
+  .wf-logo { color: white; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
+  .wf-nav-right { display: flex; gap: 16px; align-items: center; }
+  .wf-btn { padding: 8px 20px; border-radius: 4px; font-size: 13px; font-weight: 500; }
+  .wf-btn-ghost { border: 1.5px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.8); }
+  .wf-btn-solid { background: white; color: #111; }
+  .wf-btn-dark { background: #111; color: white; border: 1.5px solid #111; }
+  .wf-btn-outline { border: 1.5px solid #ccc; color: #333; background: transparent; }
+  .wf-placeholder { background: #e8e8e4; }
+  .wf-placeholder-dark { background: #ccc; }
+  .wf-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.08em; }
+  .wf-text { font-size: 13px; color: #333; }
+  .wf-text-sm { font-size: 11px; color: #888; }
+  .wf-input { border: 1px solid #ccc; border-radius: 3px; padding: 8px 12px; font-size: 13px; color: #333; background: white; }
+
+  /* slider bar */
+  .wf-slider-track { height: 4px; background: #ddd; border-radius: 2px; position: relative; }
+  .wf-slider-fill { position: absolute; left: 0; top: 0; height: 100%; background: #555; border-radius: 2px; }
+  .wf-slider-thumb { position: absolute; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; background: white; border: 2px solid #555; border-radius: 50%; }
+
+  /* Grid lines (8px implied, shown as very light guide) */
+  .wf-grid { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 8px 8px; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div>
+    <div class="doc-title">Postmodel — Digital Wireframes</div>
+    <div style="font-size:11px;color:#888;margin-top:4px;">Course 3 · Lo-Fi Design Phase · 5 screens</div>
+  </div>
+  <div class="doc-rules">
+    <span>Rules:</span> 1440 × 900px desktop · 8px grid · Grayscale only · Annotated interactions
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: EMPTY STATE / UPLOAD PROMPT -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="screen-section">
+  <div class="screen-label">
+    <div class="screen-num">1</div>
+    <div>
+      <div class="screen-title">Empty State / Upload Prompt</div>
+      <div class="screen-desc">First experience for new users — primary CTA is upload</div>
+    </div>
+  </div>
+
+  <div class="scale-outer">
+    <div class="scale-inner">
+      <div class="wf">
+        <div class="wf-grid"></div>
+        <!-- Nav -->
+        <div class="wf-nav">
+          <div class="wf-logo">Postmodel</div>
+          <div class="wf-nav-right">
+            <div class="wf-btn wf-btn-ghost" style="font-size:13px;">Sign in</div>
+          </div>
+        </div>
+
+        <!-- Hero content -->
+        <div style="position:absolute;top:56px;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;">
+
+          <!-- Headline -->
+          <div style="text-align:center;margin-bottom:40px;">
+            <div style="font-size:40px;font-weight:700;color:#111;letter-spacing:-0.03em;line-height:1.1;margin-bottom:12px;">Share any 3D file. Instantly.</div>
+            <div style="font-size:18px;color:#666;font-weight:400;">No account required for viewers. WebGPU quality. Free.</div>
+          </div>
+
+          <!-- Upload zone -->
+          <div style="width:760px;height:320px;border:2px dashed #aaa;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fafaf8;position:relative;transition:border-color 0.2s;">
+
+            <!-- Upload icon placeholder -->
+            <div style="width:72px;height:72px;border-radius:50%;background:#e8e8e4;display:flex;align-items:center;justify-content:center;">
+              <div style="width:32px;height:32px;background:#aaa;border-radius:4px;clip-path:polygon(50% 0%, 100% 40%, 70% 40%, 70% 100%, 30% 100%, 30% 40%, 0% 40%)"></div>
+            </div>
+
+            <div style="text-align:center;">
+              <div style="font-size:22px;font-weight:600;color:#222;margin-bottom:8px;">Drag &amp; drop your 3D file here</div>
+              <div style="font-size:15px;color:#888;">or</div>
+            </div>
+
+            <!-- Select file button -->
+            <div class="wf-btn wf-btn-dark" style="font-size:15px;padding:12px 32px;border-radius:6px;cursor:pointer;">Select file</div>
+
+            <!-- Format pills -->
+            <div style="display:flex;gap:8px;margin-top:4px;align-items:center;">
+              <div style="font-size:13px;color:#999;">Supported formats:</div>
+              <div style="padding:4px 14px;background:#111;color:white;border-radius:20px;font-size:12px;font-weight:600;">GLB</div>
+              <div style="padding:4px 14px;background:#333;color:white;border-radius:20px;font-size:12px;font-weight:600;">OBJ</div>
+              <div style="padding:4px 14px;background:#e0e0da;color:#444;border-radius:20px;font-size:12px;border:1px solid #ccc;">STL</div>
+              <div style="padding:4px 14px;background:#e0e0da;color:#444;border-radius:20px;font-size:12px;border:1px solid #ccc;">FBX</div>
+              <div style="padding:4px 14px;background:#e0e0da;color:#444;border-radius:20px;font-size:12px;border:1px solid #ccc;">STEP</div>
+            </div>
+
+          </div><!-- end upload zone -->
+
+          <!-- Max file size note -->
+          <div style="font-size:13px;color:#aaa;margin-top:16px;">Max file size: 50MB · Files expire after 72 hours unless saved to a project</div>
+
+          <!-- Recent section (empty state) -->
+          <div style="width:760px;margin-top:48px;border-top:1px solid #e8e8e4;padding-top:32px;text-align:center;">
+            <div style="font-size:14px;color:#bbb;font-weight:500;">Your recent models will appear here after your first upload.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="ann" style="top:5px;left:4px;">1</div>
+    <div class="ann" style="top:160px;left:38px;">2</div>
+    <div class="ann" style="top:258px;left:220px;">3</div>
+    <div class="ann" style="top:290px;left:330px;">4</div>
+    <div class="ann" style="top:340px;left:350px;">5</div>
+  </div>
+
+  <div class="ann-legend">
+    <div class="ann-item"><div class="ann-badge">1</div><div class="ann-text"><strong>Minimal nav:</strong> No sign-in required to upload — reduces friction for first-time use. Sign-in is secondary action.</div></div>
+    <div class="ann-item"><div class="ann-badge">2</div><div class="ann-text"><strong>Upload zone:</strong> Primary CTA — large, centered, dashed border signals drag-and-drop affordance. Full-zone drag target.</div></div>
+    <div class="ann-item"><div class="ann-badge">3</div><div class="ann-text"><strong>Format badges:</strong> GLB/OBJ prioritized (dark) to resolve Lena's "what formats?" pain point on first impression.</div></div>
+    <div class="ann-item"><div class="ann-badge">4</div><div class="ann-text"><strong>Select file button:</strong> Explicit alternative to drag-drop for accessibility and mouse-only users. Opens OS file picker.</div></div>
+    <div class="ann-item"><div class="ann-badge">5</div><div class="ann-text"><strong>Expiry notice:</strong> Sets expectations early — addresses trust question about persistence before user invests effort.</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- SCREEN 2: EDITOR — MODEL LOADED -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="screen-section">
+  <div class="screen-label">
+    <div class="screen-num">2</div>
+    <div>
+      <div class="screen-title">Editor — Model Loaded</div>
+      <div class="screen-desc">Viewport + sidebar with material controls visible</div>
+    </div>
+  </div>
+
+  <div class="scale-outer">
+    <div class="scale-inner">
+      <div class="wf">
+        <div class="wf-grid"></div>
+        <!-- Nav -->
+        <div class="wf-nav">
+          <div class="wf-logo">Postmodel</div>
+          <div class="wf-nav-right">
+            <div style="font-size:13px;color:#aaa;padding:8px 16px;border:1px solid #333;border-radius:4px;">product_v3.glb</div>
+            <div style="width:4px;height:4px;background:#5a9a6a;border-radius:50%;margin:0 4px;"></div>
+            <div style="font-size:12px;color:#6a9a7a;">Saved</div>
+            <div class="wf-btn wf-btn-solid" style="margin-left:8px;padding:8px 24px;border-radius:4px;font-size:14px;font-weight:600;">Share →</div>
+          </div>
+        </div>
+
+        <!-- Viewport -->
+        <div style="position:absolute;top:56px;left:0;right:300px;bottom:0;background:#1a1a18;display:flex;flex-direction:column;justify-content:flex-end;">
+
+          <!-- Model placeholder (wireframe cube) -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="300" height="220" viewBox="0 0 300 220" style="opacity:0.6;">
+              <rect x="80" y="60" width="140" height="100" fill="#2a2a28" stroke="#555" stroke-width="1.5"/>
+              <polygon points="80,60 120,20 260,20 220,60" fill="#222" stroke="#555" stroke-width="1.5"/>
+              <polygon points="220,60 260,20 260,120 220,160" fill="#1a1a18" stroke="#555" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <!-- Camera controls hint -->
+          <div style="position:absolute;top:20px;left:20px;display:flex;gap:12px;">
+            <div style="padding:6px 14px;background:rgba(255,255,255,0.08);border-radius:20px;font-size:12px;color:rgba(255,255,255,0.5);">Drag to orbit</div>
+            <div style="padding:6px 14px;background:rgba(255,255,255,0.08);border-radius:20px;font-size:12px;color:rgba(255,255,255,0.5);">Scroll to zoom</div>
+            <div style="padding:6px 14px;background:rgba(255,255,255,0.08);border-radius:20px;font-size:12px;color:rgba(255,255,255,0.5);">Shift+drag to pan</div>
+          </div>
+
+          <!-- Render mode bar (bottom of viewport) -->
+          <div style="display:flex;align-items:center;gap:4px;padding:12px 20px;background:rgba(0,0,0,0.4);">
+            <div style="padding:6px 16px;background:#fff;border-radius:4px;font-size:12px;font-weight:600;color:#111;">Rendered</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Wireframe</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Solid</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Clay</div>
+          </div>
+
+        </div>
+
+        <!-- Right sidebar -->
+        <div style="position:absolute;top:56px;right:0;bottom:0;width:300px;background:#f4f4f0;border-left:1px solid #ddd;overflow:hidden;display:flex;flex-direction:column;">
+
+          <!-- Sidebar tabs -->
+          <div style="display:flex;border-bottom:1px solid #ddd;">
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;font-weight:600;color:#111;border-bottom:2px solid #111;background:white;">Material</div>
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;color:#888;">Transform</div>
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;color:#888;">Info</div>
+          </div>
+
+          <!-- Material controls -->
+          <div style="padding:20px;display:flex;flex-direction:column;gap:20px;flex:1;overflow-y:auto;">
+
+            <!-- Albedo -->
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Albedo</div>
+                <div style="width:24px;height:24px;background:#c47840;border-radius:3px;border:1px solid #aaa;cursor:pointer;"></div>
+              </div>
+              <div class="wf-slider-track"><div class="wf-slider-fill" style="width:65%;"></div><div class="wf-slider-thumb" style="left:calc(65% - 7px);"></div></div>
+            </div>
+
+            <!-- Roughness -->
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Roughness</div>
+                <div style="font-size:12px;color:#555;padding:2px 8px;background:#eee;border-radius:3px;">0.6</div>
+              </div>
+              <div class="wf-slider-track"><div class="wf-slider-fill" style="width:60%;"></div><div class="wf-slider-thumb" style="left:calc(60% - 7px);"></div></div>
+            </div>
+
+            <!-- Metalness -->
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Metalness</div>
+                <div style="font-size:12px;color:#555;padding:2px 8px;background:#eee;border-radius:3px;">0.2</div>
+              </div>
+              <div class="wf-slider-track"><div class="wf-slider-fill" style="width:20%;"></div><div class="wf-slider-thumb" style="left:calc(20% - 7px);"></div></div>
+            </div>
+
+            <div style="height:1px;background:#ddd;"></div>
+
+            <!-- Environment -->
+            <div>
+              <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:12px;">Environment</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div style="padding:6px 12px;background:#111;color:white;border-radius:3px;font-size:12px;">Studio</div>
+                <div style="padding:6px 12px;background:#eee;border-radius:3px;font-size:12px;color:#555;border:1px solid #ccc;">Outdoor</div>
+                <div style="padding:6px 12px;background:#eee;border-radius:3px;font-size:12px;color:#555;border:1px solid #ccc;">Neutral</div>
+              </div>
+            </div>
+
+            <!-- SSGI -->
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">SSGI</div>
+                <div style="font-size:11px;color:#aaa;margin-top:2px;">Screen-space global illumination</div>
+              </div>
+              <!-- Toggle ON -->
+              <div style="width:44px;height:24px;background:#111;border-radius:12px;position:relative;cursor:pointer;">
+                <div style="position:absolute;top:3px;right:3px;width:18px;height:18px;background:white;border-radius:50%;"></div>
+              </div>
+            </div>
+
+            <div style="height:1px;background:#ddd;"></div>
+
+            <!-- Intensity -->
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Light Intensity</div>
+                <div style="font-size:12px;color:#555;padding:2px 8px;background:#eee;border-radius:3px;">1.2</div>
+              </div>
+              <div class="wf-slider-track"><div class="wf-slider-fill" style="width:52%;"></div><div class="wf-slider-thumb" style="left:calc(52% - 7px);"></div></div>
+            </div>
+
+          </div><!-- end material controls -->
+        </div><!-- end sidebar -->
+
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="ann" style="top:5px;right:185px;">1</div>
+    <div class="ann" style="top:28px;right:4px;">2</div>
+    <div class="ann" style="top:10px;left:8px;">3</div>
+    <div class="ann" style="top:500px;left:680px;">4</div>
+    <div class="ann" style="top:110px;right:4px;">5</div>
+    <div class="ann" style="top:300px;right:4px;">6</div>
+    <div class="ann" style="top:400px;right:4px;">7</div>
+  </div>
+
+  <div class="ann-legend">
+    <div class="ann-item"><div class="ann-badge">1</div><div class="ann-text"><strong>Filename badge:</strong> Passive display in nav — confirms which file is loaded. Clicking opens rename. Save state shown via dot indicator.</div></div>
+    <div class="ann-item"><div class="ann-badge">2</div><div class="ann-text"><strong>Share CTA:</strong> Primary action always visible at top-right. High contrast — never lost in editor context.</div></div>
+    <div class="ann-item"><div class="ann-badge">3</div><div class="ann-text"><strong>Camera hints:</strong> Fade-in on first load, dismiss on first interaction. Addresses Lena's need for interface clarity.</div></div>
+    <div class="ann-item"><div class="ann-badge">4</div><div class="ann-text"><strong>Render mode bar:</strong> Bottom of viewport — persistent. Active state uses high-contrast fill. Icon labels TBD (opportunity).</div></div>
+    <div class="ann-item"><div class="ann-badge">5</div><div class="ann-text"><strong>Material tab:</strong> Active by default on model load. Tabs: Material / Transform / Info — progressive disclosure.</div></div>
+    <div class="ann-item"><div class="ann-badge">6</div><div class="ann-text"><strong>SSGI toggle:</strong> Interaction: tap to enable/disable. On by default. Visual impact is immediate in viewport.</div></div>
+    <div class="ann-item"><div class="ann-badge">7</div><div class="ann-text"><strong>Light intensity:</strong> Slider with numeric readout. Interaction: drag or tap readout to type value directly.</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- SCREEN 3: TRANSFORM PANEL (SELECTED OBJECT) -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="screen-section">
+  <div class="screen-label">
+    <div class="screen-num">3</div>
+    <div>
+      <div class="screen-title">Transform Panel — Selected Object</div>
+      <div class="screen-desc">Position, rotation, and scale controls with object selection state</div>
+    </div>
+  </div>
+
+  <div class="scale-outer">
+    <div class="scale-inner">
+      <div class="wf">
+        <div class="wf-grid"></div>
+        <!-- Nav -->
+        <div class="wf-nav">
+          <div class="wf-logo">Postmodel</div>
+          <div class="wf-nav-right">
+            <div style="font-size:13px;color:#aaa;padding:8px 16px;border:1px solid #333;border-radius:4px;">product_v3.glb</div>
+            <div class="wf-btn wf-btn-solid" style="margin-left:12px;padding:8px 24px;border-radius:4px;font-size:14px;font-weight:600;">Share →</div>
+          </div>
+        </div>
+
+        <!-- Viewport (selected state) -->
+        <div style="position:absolute;top:56px;left:0;right:300px;bottom:0;background:#1a1a18;">
+
+          <!-- Model with selection indicator -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div style="position:relative;">
+              <!-- Selection ring -->
+              <div style="position:absolute;inset:-24px;border:2px solid rgba(100,160,255,0.6);border-radius:8px;"></div>
+              <div style="position:absolute;inset:-24px;border:1px dashed rgba(100,160,255,0.3);border-radius:8px;animation:none;"></div>
+              <svg width="300" height="220" viewBox="0 0 300 220" style="opacity:0.7;">
+                <rect x="80" y="60" width="140" height="100" fill="#2a2a28" stroke="#6ab0ff" stroke-width="2"/>
+                <polygon points="80,60 120,20 260,20 220,60" fill="#222" stroke="#6ab0ff" stroke-width="2"/>
+                <polygon points="220,60 260,20 260,120 220,160" fill="#1a1a18" stroke="#6ab0ff" stroke-width="2"/>
+              </svg>
+
+              <!-- Transform gizmo arrows (X, Y, Z) -->
+              <div style="position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;">
+                <div style="padding:3px 8px;background:#e05050;border-radius:2px;font-size:11px;color:white;font-weight:700;">X</div>
+                <div style="padding:3px 8px;background:#50a050;border-radius:2px;font-size:11px;color:white;font-weight:700;">Y</div>
+                <div style="padding:3px 8px;background:#5080e0;border-radius:2px;font-size:11px;color:white;font-weight:700;">Z</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected object label -->
+          <div style="position:absolute;top:20px;left:20px;padding:6px 14px;background:rgba(100,160,255,0.15);border:1px solid rgba(100,160,255,0.4);border-radius:4px;">
+            <div style="font-size:12px;color:rgba(100,160,255,0.9);">Selected: Mesh_0</div>
+          </div>
+
+          <!-- Render mode bar -->
+          <div style="position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:4px;padding:12px 20px;background:rgba(0,0,0,0.4);">
+            <div style="padding:6px 16px;background:#fff;border-radius:4px;font-size:12px;font-weight:600;color:#111;">Rendered</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Wireframe</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Solid</div>
+            <div style="padding:6px 16px;border-radius:4px;font-size:12px;color:rgba(255,255,255,0.5);">Clay</div>
+          </div>
+
+        </div>
+
+        <!-- Right sidebar: Transform tab active -->
+        <div style="position:absolute;top:56px;right:0;bottom:0;width:300px;background:#f4f4f0;border-left:1px solid #ddd;display:flex;flex-direction:column;">
+
+          <!-- Tabs -->
+          <div style="display:flex;border-bottom:1px solid #ddd;">
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;color:#888;">Material</div>
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;font-weight:600;color:#111;border-bottom:2px solid #111;background:white;">Transform</div>
+            <div style="flex:1;padding:14px 0;text-align:center;font-size:13px;color:#888;">Info</div>
+          </div>
+
+          <!-- Transform controls -->
+          <div style="padding:20px;display:flex;flex-direction:column;gap:24px;flex:1;">
+
+            <!-- Position -->
+            <div>
+              <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:12px;">Position</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#e05050;">X</div>
+                  <input type="text" value="0.00" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">m</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#50a050;">Y</div>
+                  <input type="text" value="0.00" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">m</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#5080e0;">Z</div>
+                  <input type="text" value="0.00" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">m</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rotation -->
+            <div>
+              <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:12px;">Rotation</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#e05050;">X</div>
+                  <input type="text" value="0°" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">°</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#50a050;">Y</div>
+                  <input type="text" value="45°" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">°</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#5080e0;">Z</div>
+                  <input type="text" value="0°" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                  <div style="width:20px;font-size:11px;color:#aaa;">°</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scale -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Scale</div>
+                <div style="font-size:11px;color:#888;display:flex;align-items:center;gap:4px;">
+                  <div style="width:14px;height:14px;border:1.5px solid #5080e0;border-radius:2px;background:#5080e0;display:flex;align-items:center;justify-content:center;">
+                    <div style="width:6px;height:6px;background:white;border-radius:50%;"></div>
+                  </div>
+                  Uniform
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:20px;font-size:12px;font-weight:700;color:#e05050;">X</div>
+                  <input type="text" value="1.00" class="wf-input" style="flex:1;font-size:13px;padding:8px 10px;"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="height:1px;background:#ddd;"></div>
+
+            <!-- Reset button -->
+            <div style="display:flex;gap:8px;">
+              <div class="wf-btn wf-btn-outline" style="flex:1;text-align:center;padding:10px;font-size:13px;border-radius:4px;cursor:pointer;">Reset Transform</div>
+            </div>
+
+          </div>
+        </div><!-- end sidebar -->
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="ann" style="top:100px;left:300px;">1</div>
+    <div class="ann" style="top:5px;left:600px;">2</div>
+    <div class="ann" style="top:90px;right:4px;">3</div>
+    <div class="ann" style="top:210px;right:4px;">4</div>
+    <div class="ann" style="top:320px;right:4px;">5</div>
+    <div class="ann" style="top:450px;right:4px;">6</div>
+  </div>
+
+  <div class="ann-legend">
+    <div class="ann-item"><div class="ann-badge">1</div><div class="ann-text"><strong>Selection indicator:</strong> Blue dashed ring around selected object. "Selected: [name]" badge top-left. Interaction: click object in viewport to select.</div></div>
+    <div class="ann-item"><div class="ann-badge">2</div><div class="ann-text"><strong>Transform gizmo:</strong> X/Y/Z axis handles rendered in viewport. Color-coded to match sidebar input labels (red/green/blue).</div></div>
+    <div class="ann-item"><div class="ann-badge">3</div><div class="ann-text"><strong>Position inputs:</strong> Numeric. Interaction: direct type, scroll-wheel to increment, drag label to scrub value. Linked across gizmo.</div></div>
+    <div class="ann-item"><div class="ann-badge">4</div><div class="ann-text"><strong>Rotation inputs:</strong> Degrees. Same interaction pattern as position. Drag on rotation gizmo ring updates values in real-time.</div></div>
+    <div class="ann-item"><div class="ann-badge">5</div><div class="ann-text"><strong>Scale (uniform):</strong> Uniform lock active by default — changing X updates Y and Z. Toggle to unlock for non-uniform scale.</div></div>
+    <div class="ann-item"><div class="ann-badge">6</div><div class="ann-text"><strong>Reset transform:</strong> One-click reset to origin (0,0,0), rotation (0,0,0), scale (1,1,1). Undoable.</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- SCREEN 4: SHARE / EMBED PANEL -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="screen-section">
+  <div class="screen-label">
+    <div class="screen-num">4</div>
+    <div>
+      <div class="screen-title">Share / Embed Panel</div>
+      <div class="screen-desc">Modal overlay with Link and Embed tabs</div>
+    </div>
+  </div>
+
+  <div class="scale-outer">
+    <div class="scale-inner">
+      <div class="wf">
+        <div class="wf-grid"></div>
+
+        <!-- Dimmed editor in background -->
+        <div style="position:absolute;inset:0;background:#1a1a18;opacity:0.5;"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);"></div>
+
+        <!-- Nav (still visible) -->
+        <div class="wf-nav" style="opacity:0.5;">
+          <div class="wf-logo">Postmodel</div>
+        </div>
+
+        <!-- Modal -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:640px;background:white;border-radius:12px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.3);">
+
+          <!-- Modal header -->
+          <div style="background:#111;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="color:white;font-size:18px;font-weight:600;">Share / Embed</div>
+            <div style="color:#666;font-size:22px;cursor:pointer;line-height:1;">×</div>
+          </div>
+
+          <!-- Tabs -->
+          <div style="display:flex;border-bottom:1px solid #e8e8e4;">
+            <div style="padding:14px 28px;font-size:14px;font-weight:600;color:#111;border-bottom:2px solid #111;">Link</div>
+            <div style="padding:14px 28px;font-size:14px;color:#888;">Embed</div>
+          </div>
+
+          <!-- Link tab content -->
+          <div style="padding:28px;">
+
+            <!-- URL field + copy -->
+            <div style="margin-bottom:16px;">
+              <div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:8px;">Share link</div>
+              <div style="display:flex;gap:8px;">
+                <div class="wf-input" style="flex:1;padding:12px 16px;font-size:14px;background:#f8f8f4;color:#555;border-radius:6px;">postmodel.app/v/a8k3npqr7x</div>
+                <div class="wf-btn wf-btn-dark" style="padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;">Copy link</div>
+              </div>
+            </div>
+
+            <!-- Recipient preview toggle (opportunity annotation) -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#f0f0ea;border-radius:6px;margin-bottom:16px;border:1px dashed #ccc;">
+              <div>
+                <div style="font-size:13px;font-weight:500;color:#555;">Preview as recipient</div>
+                <div style="font-size:11px;color:#aaa;margin-top:2px;">See what your viewer will experience before sharing</div>
+              </div>
+              <!-- Toggle OFF (opportunity — doesn't exist yet) -->
+              <div style="width:44px;height:24px;background:#ddd;border-radius:12px;position:relative;cursor:pointer;">
+                <div style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;border:1px solid #bbb;"></div>
+              </div>
+            </div>
+
+            <!-- Expiry + settings -->
+            <div style="display:flex;gap:12px;margin-bottom:20px;">
+              <div style="flex:1;padding:12px 16px;background:#f8f8f4;border-radius:6px;border:1px solid #e8e8e4;">
+                <div style="font-size:11px;color:#aaa;margin-bottom:4px;">Expires</div>
+                <div style="font-size:14px;color:#555;">72 hours</div>
+              </div>
+              <div style="flex:1;padding:12px 16px;background:#f8f8f4;border-radius:6px;border:1px solid #e8e8e4;">
+                <div style="font-size:11px;color:#aaa;margin-bottom:4px;">Viewer access</div>
+                <div style="font-size:14px;color:#555;">Anyone with link</div>
+              </div>
+              <div style="flex:1;padding:12px 16px;background:#f8f8f4;border-radius:6px;border:1px solid #e8e8e4;">
+                <div style="font-size:11px;color:#aaa;margin-bottom:4px;">Sign-in required</div>
+                <div style="font-size:14px;color:#4a8a5a;font-weight:600;">No ✓</div>
+              </div>
+            </div>
+
+            <!-- Notice -->
+            <div style="padding:12px 16px;background:#f0f8f0;border-radius:6px;border:1px solid #c0d8c0;">
+              <div style="font-size:13px;color:#3a7a4a;">✓ Recipients can view and orbit this model without creating an account.</div>
+            </div>
+
+          </div><!-- end link tab -->
+        </div><!-- end modal -->
+
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="ann" style="top:40px;left:60px;">1</div>
+    <div class="ann" style="top:118px;left:380px;">2</div>
+    <div class="ann" style="top:165px;left:60px;">3</div>
+    <div class="ann" style="top:165px;right:60px;">4</div>
+    <div class="ann" style="top:248px;left:220px;">5</div>
+    <div class="ann" style="top:295px;left:220px;">6</div>
+    <div class="ann" style="top:360px;left:60px;">7</div>
+  </div>
+
+  <div class="ann-legend">
+    <div class="ann-item"><div class="ann-badge">1</div><div class="ann-text"><strong>Dim overlay:</strong> Editor visually de-prioritised. Modal has full focus. Clicking overlay dismisses modal (Esc also closes).</div></div>
+    <div class="ann-item"><div class="ann-badge">2</div><div class="ann-text"><strong>Tab navigation:</strong> Link (default) and Embed tabs. Interaction: click to switch. Tab state persists across opens within session.</div></div>
+    <div class="ann-item"><div class="ann-badge">3</div><div class="ann-text"><strong>Share URL:</strong> Read-only input — selects all on click. URL is truncated to fit; full URL shown in tooltip on hover.</div></div>
+    <div class="ann-item"><div class="ann-badge">4</div><div class="ann-text"><strong>Copy button:</strong> Click → copies to clipboard → button changes to "✓ Copied!" for 2s. Primary action in modal.</div></div>
+    <div class="ann-item"><div class="ann-badge">5</div><div class="ann-text"><strong>Recipient preview [opportunity]:</strong> Toggle to preview what viewer sees. Currently off — addresses Marco's "will this work on their end?" uncertainty.</div></div>
+    <div class="ann-item"><div class="ann-badge">6</div><div class="ann-text"><strong>Link metadata:</strong> Expiry, access level, sign-in requirement. Interaction: expiry can be extended by saving to project (pro feature).</div></div>
+    <div class="ann-item"><div class="ann-badge">7</div><div class="ann-text"><strong>No-account confirmation:</strong> Explicit reassurance. Directly addresses core value prop — surfaces the key differentiator at the moment of sharing.</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- SCREEN 5: VIEWER PAGE (RECIPIENT) -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="screen-section">
+  <div class="screen-label">
+    <div class="screen-num">5</div>
+    <div>
+      <div class="screen-title">Viewer Page — Recipient Experience</div>
+      <div class="screen-desc">What the link recipient sees — zero-friction, model-first</div>
+    </div>
+  </div>
+
+  <div class="scale-outer">
+    <div class="scale-inner">
+      <div class="wf">
+        <div class="wf-grid"></div>
+
+        <!-- Full-screen viewport background -->
+        <div style="position:absolute;inset:0;background:#111;"></div>
+
+        <!-- Model (full screen) -->
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <svg width="500" height="380" viewBox="0 0 500 380" style="opacity:0.65;">
+            <rect x="130" y="100" width="240" height="180" fill="#2a2a28" stroke="#444" stroke-width="1.5"/>
+            <polygon points="130,100 200,30 440,30 370,100" fill="#222" stroke="#444" stroke-width="1.5"/>
+            <polygon points="370,100 440,30 440,210 370,280" fill="#1a1a18" stroke="#444" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Minimal nav -->
+        <div style="position:absolute;top:0;left:0;right:0;height:48px;background:rgba(0,0,0,0.6);display:flex;align-items:center;padding:0 24px;justify-content:space-between;backdrop-filter:blur(8px);">
+          <div style="color:white;font-size:16px;font-weight:700;letter-spacing:-0.02em;opacity:0.8;">Postmodel</div>
+          <div class="wf-btn" style="padding:7px 20px;border-radius:4px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);cursor:pointer;">Open in editor →</div>
+        </div>
+
+        <!-- Orbit hint (first-load overlay) -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;margin-top:160px;">
+          <div style="width:56px;height:56px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <div style="width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,0.5);border-top-color:transparent;"></div>
+          </div>
+          <div style="padding:6px 16px;background:rgba(0,0,0,0.6);border-radius:20px;font-size:13px;color:rgba(255,255,255,0.6);">Drag to orbit</div>
+        </div>
+
+        <!-- Bottom info bar -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:64px;background:rgba(0,0,0,0.7);display:flex;align-items:center;padding:0 28px;gap:16px;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="font-size:16px;font-weight:600;color:rgba(255,255,255,0.9);">product_v3.glb</div>
+            <div style="padding:4px 12px;background:rgba(255,255,255,0.12);border-radius:20px;font-size:11px;color:rgba(255,255,255,0.6);font-weight:600;">GLB</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);">Shared by Marco Bellini</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);">Scroll to zoom · Shift+drag to pan</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="ann" style="top:5px;left:4px;">1</div>
+    <div class="ann" style="top:5px;right:4px;">2</div>
+    <div class="ann" style="top:200px;left:350px;">3</div>
+    <div class="ann" style="top:460px;left:100px;">4</div>
+    <div class="ann" style="top:75px;left:200px;">5</div>
+  </div>
+
+  <div class="ann-legend">
+    <div class="ann-item"><div class="ann-badge">1</div><div class="ann-text"><strong>Minimal nav:</strong> Logo only — no Postmodel UI chrome in the main viewing area. Viewer experience is model-first, brand-second.</div></div>
+    <div class="ann-item"><div class="ann-badge">2</div><div class="ann-text"><strong>"Open in editor" CTA:</strong> Only secondary action. Interaction: opens Postmodel editor with this model — key conversion touchpoint for recipient-to-user journey.</div></div>
+    <div class="ann-item"><div class="ann-badge">3</div><div class="ann-text"><strong>Orbit hint:</strong> Shown on first load for 3s, then fades. Addresses recipient onboarding ("Oh this is interactive") — critical moment from Marco's journey.</div></div>
+    <div class="ann-item"><div class="ann-badge">4</div><div class="ann-text"><strong>Model info bar:</strong> File name, format badge, attribution. Disambiguation for recipient — confirms what they're looking at and who shared it.</div></div>
+    <div class="ann-item"><div class="ann-badge">5</div><div class="ann-text"><strong>Full-screen viewport:</strong> No sidebar, no controls — pure 3D. Interaction: orbit / zoom / pan. No account, no paywall. Addresses H5 error prevention: nothing to mis-click.</div></div>
+  </div>
+</div>
+
+</body>
+</html>

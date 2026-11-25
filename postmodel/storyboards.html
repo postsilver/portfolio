@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postmodel — UX Storyboards</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: #f5f4f0; color: #111; padding: 48px 40px; }
+  .doc-header { max-width: 1040px; margin: 0 auto 48px; padding-bottom: 20px; border-bottom: 2px solid #111; display: flex; justify-content: space-between; align-items: flex-end; }
+  .doc-title { font-size: 13px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #555; }
+  .doc-meta { font-size: 11px; color: #888; text-align: right; line-height: 1.6; }
+  section { max-width: 1040px; margin: 0 auto 72px; }
+  .persona-header { margin-bottom: 24px; }
+  .persona-label { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .persona-name { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .persona-role { font-size: 13px; color: #555; margin-top: 2px; }
+  .scenario { font-size: 12px; color: #666; margin-top: 10px; padding: 8px 12px; background: #fff; border-left: 2px solid #111; font-style: italic; }
+  .storyboard { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid #111; }
+  .panel { border: 0.75px solid #ccc; background: #fff; display: flex; flex-direction: column; }
+  .panel:nth-child(n+4) { border-top: 1.5px solid #111; }
+  .panel:nth-child(3n+2), .panel:nth-child(3n+3) { border-left: 1.5px solid #111; }
+  .panel-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px 6px; border-bottom: 1px solid #e0e0da; }
+  .panel-num { font-size: 10px; font-weight: 700; background: #111; color: #fff; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Georgia', serif; }
+  .panel-phase { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #333; }
+  .panel svg { display: block; width: 100%; flex-shrink: 0; }
+  .panel-caption { padding: 10px 12px 8px; font-size: 12px; color: #222; line-height: 1.5; flex: 1; }
+  .panel-quote { padding: 4px 12px 10px; font-size: 11px; color: #777; font-style: italic; line-height: 1.4; }
+  .emotion-bar { display: flex; align-items: center; gap: 6px; padding: 6px 12px 0; }
+  .emotion-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .emotion-label { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: #666; }
+  .emotion-anxious .emotion-dot { background: #e8a04a; }
+  .emotion-frustrated .emotion-dot { background: #d45a3a; }
+  .emotion-hopeful .emotion-dot { background: #6aab7a; }
+  .emotion-satisfied .emotion-dot { background: #4a8fc4; }
+  .emotion-uncertain .emotion-dot { background: #c4a04a; }
+  .emotion-relieved .emotion-dot { background: #5aac7a; }
+  .emotion-skeptical .emotion-dot { background: #c46464; }
+  .emotion-cautious .emotion-dot { background: #e8a04a; }
+  .emotion-neutral .emotion-dot { background: #aaa; }
+  .emotion-pleased .emotion-dot { background: #4a8fc4; }
+  .emotion-focused .emotion-dot { background: #7a7ac4; }
+  .emotion-tense .emotion-dot { background: #c46464; }
+  .separator { max-width: 1040px; margin: 0 auto 48px; height: 1.5px; background: #111; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div>
+    <div class="doc-title">Postmodel — UX Storyboards</div>
+  </div>
+  <div class="doc-meta">
+    Course 3 · Lo-Fi Design Phase<br>
+    Interaction Design Portfolio
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PERSONA A: MARCO BELLINI -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<section>
+  <div class="persona-header">
+    <div class="persona-label">Persona A</div>
+    <div class="persona-name">Marco Bellini, 34</div>
+    <div class="persona-role">Product Designer · Milan, Italy</div>
+    <div class="scenario">Scenario: Sharing a 3D product model with a non-technical client via share link</div>
+  </div>
+
+  <div class="storyboard">
+
+    <!-- PANEL 1 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">1</span><span class="panel-phase">Problem</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Desk -->
+        <rect x="20" y="155" width="306" height="10" rx="2" fill="#e8e8e2" stroke="#111" stroke-width="1.2"/>
+        <!-- Laptop base -->
+        <rect x="60" y="140" width="160" height="16" rx="3" fill="#d0d0ca" stroke="#111" stroke-width="1.2"/>
+        <!-- Screen -->
+        <rect x="65" y="60" width="150" height="82" rx="4" fill="#f0f0ea" stroke="#111" stroke-width="1.5"/>
+        <!-- Screen content: Sketchfab-like header -->
+        <rect x="65" y="60" width="150" height="18" rx="3" fill="#1a1a18"/>
+        <rect x="68" y="65" width="40" height="7" rx="2" fill="#555"/>
+        <!-- Blurred model preview -->
+        <rect x="75" y="83" width="130" height="40" rx="2" fill="#ddd"/>
+        <rect x="90" y="90" width="40" height="26" rx="2" fill="#bbb" opacity="0.5"/>
+        <rect x="140" y="95" width="30" height="18" rx="2" fill="#bbb" opacity="0.5"/>
+        <!-- Account wall overlay -->
+        <rect x="82" y="88" width="116" height="38" rx="3" fill="white" stroke="#ccc" stroke-width="1" opacity="0.95"/>
+        <text x="140" y="102" text-anchor="middle" font-size="7.5" fill="#333" font-family="sans-serif">🔒 Sign in to view</text>
+        <rect x="100" y="107" width="80" height="13" rx="3" fill="#1a1a18"/>
+        <text x="140" y="117" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif">Create account — it's free</text>
+        <!-- Person: Marco (frustrated) -->
+        <circle cx="278" cy="80" r="22" fill="white" stroke="#111" stroke-width="1.5"/>
+        <!-- Face frustrated -->
+        <circle cx="271" cy="76" r="2.5" fill="#111"/>
+        <circle cx="285" cy="76" r="2.5" fill="#111"/>
+        <path d="M271 87 Q278 83 285 87" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Body -->
+        <rect x="264" y="103" width="28" height="36" rx="5" fill="white" stroke="#111" stroke-width="1.5"/>
+        <!-- Arms up (frustrated gesture) -->
+        <path d="M264 115 L248 100" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M292 115 L308 100" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- thought bubble -->
+        <ellipse cx="278" cy="45" rx="26" ry="13" fill="white" stroke="#aaa" stroke-width="1"/>
+        <circle cx="270" cy="59" r="3" fill="white" stroke="#aaa" stroke-width="1"/>
+        <circle cx="274" cy="64" r="2" fill="white" stroke="#aaa" stroke-width="1"/>
+        <text x="278" y="49" text-anchor="middle" font-size="8" fill="#333" font-family="sans-serif">Again?!</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-frustrated"></span><span class="emotion-label">Frustrated</span></div>
+      <div class="panel-caption">Marco tries sharing a client-ready model via Sketchfab. The client hits a mandatory sign-in wall before seeing anything.</div>
+      <div class="panel-quote">"Please don't make my client sign up for something."</div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">2</span><span class="panel-phase">Discovers Postmodel</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Browser frame -->
+        <rect x="14" y="14" width="318" height="182" rx="6" fill="#f0f0ea" stroke="#111" stroke-width="1.5"/>
+        <rect x="14" y="14" width="318" height="28" rx="5" fill="#e0e0da" stroke="none"/>
+        <rect x="14" y="30" width="318" height="12" fill="#e0e0da"/>
+        <!-- URL bar -->
+        <rect x="50" y="19" width="200" height="14" rx="7" fill="white" stroke="#ccc" stroke-width="0.8"/>
+        <text x="150" y="29" text-anchor="middle" font-size="7" fill="#888" font-family="sans-serif">google.com/search?q=share+3d+model+link+no+account</text>
+        <!-- Search results -->
+        <text x="24" y="56" font-size="7" fill="#888" font-family="sans-serif">About 142,000,000 results</text>
+        <!-- Result 1 (greyed) -->
+        <text x="24" y="73" font-size="8.5" fill="#1a73e8" font-family="sans-serif" text-decoration="underline">Sketchfab — Publish &amp; find 3D models online</text>
+        <text x="24" y="83" font-size="7" fill="#555" font-family="sans-serif">sketchfab.com · Requires account for sharing</text>
+        <!-- Result 2 (greyed) -->
+        <text x="24" y="99" font-size="8.5" fill="#1a73e8" font-family="sans-serif" text-decoration="underline">How to share GLB files — Stack Overflow</text>
+        <text x="24" y="109" font-size="7" fill="#555" font-family="sans-serif">stackoverflow.com · Community answers</text>
+        <!-- Result 3: POSTMODEL (highlighted) -->
+        <rect x="16" y="116" width="314" height="50" rx="4" fill="#fffde6" stroke="#c8a40a" stroke-width="1.2"/>
+        <text x="24" y="132" font-size="9" fill="#1a73e8" font-family="sans-serif" font-weight="bold" text-decoration="underline">Postmodel — Share any 3D file. No account for viewers.</text>
+        <text x="24" y="143" font-size="7" fill="#555" font-family="sans-serif">postmodel.app · GLB · OBJ · FBX · STEP · WebGPU quality · Free</text>
+        <text x="24" y="156" font-size="7" fill="#777" font-family="sans-serif">Upload, get a shareable link in under 60 seconds. Recipient opens in any browser.</text>
+        <!-- Cursor pointing at result -->
+        <polygon points="332,128 338,140 334,138 334,148 330,148 330,138 326,140" fill="#111" opacity="0.6"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-hopeful"></span><span class="emotion-label">Hopeful</span></div>
+      <div class="panel-caption">Googles "share 3D model link no account." Postmodel appears with the right value prop — no signup required for the recipient.</div>
+      <div class="panel-quote">"Let me see if this actually does what it says."</div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">3</span><span class="panel-phase">Uploads</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- App window -->
+        <rect x="10" y="10" width="326" height="190" rx="5" fill="white" stroke="#111" stroke-width="1.5"/>
+        <!-- Navbar -->
+        <rect x="10" y="10" width="326" height="28" rx="4" fill="#111"/>
+        <text x="26" y="27" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">Postmodel</text>
+        <!-- Drop zone -->
+        <rect x="24" y="48" width="298" height="120" rx="6" fill="#f8f8f4" stroke="#bbb" stroke-width="1.5" stroke-dasharray="8,5"/>
+        <!-- Upload icon -->
+        <circle cx="173" cy="88" r="20" fill="#f0f0ea" stroke="#bbb" stroke-width="1"/>
+        <path d="M173 98 L173 78 M166 85 L173 78 L180 85" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="173" y="118" text-anchor="middle" font-size="9" fill="#555" font-family="sans-serif">Drag &amp; drop any 3D file</text>
+        <text x="173" y="130" text-anchor="middle" font-size="7.5" fill="#999" font-family="sans-serif">GLB · OBJ · STL · FBX · STEP</text>
+        <!-- GLB file icon being dragged -->
+        <rect x="260" y="38" width="44" height="54" rx="4" fill="white" stroke="#111" stroke-width="1.5" transform="rotate(-8, 282, 65)"/>
+        <rect x="282" y="34" width="26" height="20" rx="2" fill="#111" transform="rotate(-8, 282, 65)"/>
+        <text x="282" y="74" text-anchor="middle" font-size="7" fill="#111" font-family="sans-serif" transform="rotate(-8, 282, 65)">.GLB</text>
+        <text x="282" y="83" text-anchor="middle" font-size="6" fill="#555" font-family="sans-serif" transform="rotate(-8, 282, 65)">product_v3</text>
+        <!-- Progress bar starting -->
+        <rect x="24" y="178" width="298" height="10" rx="5" fill="#eee"/>
+        <rect x="24" y="178" width="90" height="10" rx="5" fill="#111"/>
+        <text x="128" y="186" font-size="7" fill="#777" font-family="sans-serif">Uploading… 28%</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-anxious"></span><span class="emotion-label">Anxious</span></div>
+      <div class="panel-caption">Drags the GLB onto the viewport. A progress bar appears — but Marco's momentarily unsure it registered. No feedback during the first second.</div>
+      <div class="panel-quote">"Is it loading? Did it work?"</div>
+    </div>
+
+    <!-- PANEL 4 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">4</span><span class="panel-phase">Edits</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Viewport -->
+        <rect x="10" y="10" width="218" height="190" rx="4" fill="#1a1a18"/>
+        <!-- 3D model in viewport (abstract cube) -->
+        <g transform="translate(119, 105)">
+          <rect x="-36" y="-28" width="72" height="56" rx="3" fill="#3a3a36" stroke="#555" stroke-width="1"/>
+          <polygon points="-36,-28 -16,-48 56,-48 36,-28" fill="#2a2a28" stroke="#555" stroke-width="1"/>
+          <polygon points="36,-28 56,-48 56,8 36,28" fill="#222" stroke="#555" stroke-width="1"/>
+        </g>
+        <!-- Sidebar -->
+        <rect x="232" y="10" width="104" height="190" rx="4" fill="#f0f0ea" stroke="#ccc" stroke-width="1"/>
+        <text x="240" y="28" font-size="7.5" fill="#888" font-family="sans-serif" font-weight="bold" letter-spacing="0.08em">MATERIAL</text>
+        <!-- Albedo color -->
+        <text x="240" y="44" font-size="7.5" fill="#555" font-family="sans-serif">Albedo</text>
+        <rect x="240" y="48" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="48" width="50" height="10" rx="3" fill="#4a8fc4"/>
+        <rect x="290" y="46" width="14" height="14" rx="3" fill="#e07840" stroke="#999" stroke-width="0.8"/>
+        <!-- Roughness -->
+        <text x="240" y="72" font-size="7.5" fill="#555" font-family="sans-serif">Roughness</text>
+        <rect x="240" y="76" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="76" width="62" height="10" rx="3" fill="#777"/>
+        <!-- Metalness -->
+        <text x="240" y="100" font-size="7.5" fill="#555" font-family="sans-serif">Metalness</text>
+        <rect x="240" y="104" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="104" width="24" height="10" rx="3" fill="#777"/>
+        <!-- Divider -->
+        <line x1="232" y1="124" x2="336" y2="124" stroke="#ccc" stroke-width="0.8"/>
+        <text x="240" y="138" font-size="7.5" fill="#888" font-family="sans-serif" font-weight="bold" letter-spacing="0.08em">ENVIRONMENT</text>
+        <!-- SSGI toggle -->
+        <text x="240" y="152" font-size="7.5" fill="#555" font-family="sans-serif">SSGI</text>
+        <rect x="298" y="146" width="28" height="12" rx="6" fill="#111"/>
+        <circle cx="318" cy="152" r="5" fill="white"/>
+        <!-- Render mode -->
+        <text x="240" y="168" font-size="7.5" fill="#555" font-family="sans-serif">Mode</text>
+        <rect x="240" y="172" width="40" height="14" rx="3" fill="#111"/>
+        <text x="260" y="181" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif">Rendered</text>
+        <rect x="283" y="172" width="40" height="14" rx="3" fill="#e0e0da" stroke="#ccc" stroke-width="0.8"/>
+        <text x="303" y="181" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">Solid</text>
+        <!-- Marco (satisfied, small) -->
+        <circle cx="160" cy="175" r="12" fill="white" stroke="#555" stroke-width="1"/>
+        <circle cx="155" cy="172" r="1.5" fill="#555"/>
+        <circle cx="165" cy="172" r="1.5" fill="#555"/>
+        <path d="M155 178 Q160 182 165 178" fill="none" stroke="#555" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-satisfied"></span><span class="emotion-label">Satisfied</span></div>
+      <div class="panel-caption">Adjusts albedo color and switches to Rendered mode. The model looks polished. The material panel wasn't immediately obvious — took a moment to find.</div>
+      <div class="panel-quote">"I want this to look good before I send it."</div>
+    </div>
+
+    <!-- PANEL 5 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">5</span><span class="panel-phase">Shares</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Editor dimmed background -->
+        <rect x="10" y="10" width="326" height="190" rx="4" fill="#e8e8e2" opacity="0.5"/>
+        <!-- Share modal -->
+        <rect x="40" y="20" width="266" height="175" rx="8" fill="white" stroke="#111" stroke-width="1.5"/>
+        <!-- Modal header -->
+        <rect x="40" y="20" width="266" height="32" rx="7" fill="#111"/>
+        <rect x="40" y="36" width="266" height="16" fill="#111"/>
+        <text x="173" y="40" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">Share this model</text>
+        <!-- Tabs -->
+        <rect x="52" y="60" width="70" height="18" rx="4" fill="#111"/>
+        <text x="87" y="72" text-anchor="middle" font-size="8" fill="white" font-family="sans-serif">Link</text>
+        <rect x="126" y="60" width="70" height="18" rx="4" fill="#f0f0ea" stroke="#ccc" stroke-width="0.8"/>
+        <text x="161" y="72" text-anchor="middle" font-size="8" fill="#888" font-family="sans-serif">Embed</text>
+        <!-- URL field -->
+        <rect x="52" y="88" width="196" height="22" rx="4" fill="#f8f8f4" stroke="#ccc" stroke-width="1"/>
+        <text x="62" y="102" font-size="7.5" fill="#555" font-family="sans-serif">postmodel.app/v/a8k3n...</text>
+        <!-- Copy button -->
+        <rect x="252" y="88" width="44" height="22" rx="4" fill="#111"/>
+        <text x="274" y="102" text-anchor="middle" font-size="7.5" fill="white" font-family="sans-serif">Copy</text>
+        <!-- Copied feedback -->
+        <text x="274" y="120" text-anchor="middle" font-size="7.5" fill="#4a8a5a" font-family="sans-serif">✓ Link copied!</text>
+        <!-- Note: recipient view -->
+        <rect x="52" y="128" width="244" height="20" rx="4" fill="#f0f8f0" stroke="#c0d8c0" stroke-width="0.8"/>
+        <text x="62" y="141" font-size="7" fill="#3a7a4a" font-family="sans-serif">✓ No account required · Expires in 72 hours</text>
+        <!-- Email compose sketch -->
+        <rect x="52" y="156" width="244" height="30" rx="4" fill="#f8f8f4" stroke="#ddd" stroke-width="1"/>
+        <text x="62" y="168" font-size="7" fill="#999" font-family="sans-serif">To: luca.rossi@clientco.it</text>
+        <text x="62" y="180" font-size="7.5" fill="#555" font-family="sans-serif">Here's the model — just click to open: postmodel.app/v/...</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-uncertain"></span><span class="emotion-label">Uncertain</span></div>
+      <div class="panel-caption">Copies the share link and pastes it into an email. No way to preview what the recipient will actually see — a moment of uncertainty before sending.</div>
+      <div class="panel-quote">"Will this actually work on their end?"</div>
+    </div>
+
+    <!-- PANEL 6 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">6</span><span class="panel-phase">Outcome</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Divider line -->
+        <line x1="173" y1="10" x2="173" y2="200" stroke="#e0e0da" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- LEFT: Marco (relieved) -->
+        <text x="86" y="22" text-anchor="middle" font-size="7" fill="#aaa" font-family="sans-serif" letter-spacing="0.05em">MARCO</text>
+        <!-- Marco figure at desk -->
+        <rect x="30" y="138" width="110" height="6" rx="2" fill="#d0d0ca" stroke="#aaa" stroke-width="0.8"/>
+        <rect x="50" y="110" width="70" height="6" rx="2" fill="#d0d0ca" stroke="#aaa" stroke-width="0.8"/>
+        <rect x="58" y="80" width="54" height="32" rx="3" fill="white" stroke="#999" stroke-width="1"/>
+        <text x="85" y="100" text-anchor="middle" font-size="7" fill="#4a8a5a" font-family="sans-serif">✓ Sent!</text>
+        <!-- Marco head (relieved smile) -->
+        <circle cx="85" cy="58" r="18" fill="white" stroke="#111" stroke-width="1.5"/>
+        <circle cx="79" cy="54" r="2" fill="#111"/>
+        <circle cx="91" cy="54" r="2" fill="#111"/>
+        <path d="M78 62 Q85 68 92 62" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Eyebrows relaxed -->
+        <path d="M77 49 Q79 47 81 49" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round"/>
+        <path d="M89 49 Q91 47 93 49" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round"/>
+
+        <!-- RIGHT: Client (delighted) -->
+        <text x="260" y="22" text-anchor="middle" font-size="7" fill="#aaa" font-family="sans-serif" letter-spacing="0.05em">CLIENT</text>
+        <!-- Client figure -->
+        <circle cx="260" cy="58" r="18" fill="white" stroke="#111" stroke-width="1.5"/>
+        <circle cx="254" cy="54" r="2.5" fill="#111"/>
+        <circle cx="266" cy="54" r="2.5" fill="#111"/>
+        <!-- Wide smile -->
+        <path d="M252 62 Q260 70 268 62" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Client screen with model -->
+        <rect x="195" y="90" width="130" height="90" rx="5" fill="#1a1a18" stroke="#111" stroke-width="1.5"/>
+        <!-- 3D model on client screen -->
+        <g transform="translate(260, 132)">
+          <rect x="-22" y="-18" width="44" height="36" rx="2" fill="#3a3a36" stroke="#555" stroke-width="0.8"/>
+          <polygon points="-22,-18 -10,-30 34,-30 22,-18" fill="#2a2a28" stroke="#555" stroke-width="0.8"/>
+          <polygon points="22,-18 34,-30 34,18 22,30" fill="#222" stroke="#555" stroke-width="0.8"/>
+        </g>
+        <!-- Orbit arrows (interactive hint) -->
+        <path d="M207 100 Q215 88 223 96" fill="none" stroke="#6a9a7a" stroke-width="1.5" stroke-linecap="round"/>
+        <polygon points="222,93 223,96 219,96" fill="#6a9a7a"/>
+        <path d="M313 166 Q305 178 297 170" fill="none" stroke="#6a9a7a" stroke-width="1.5" stroke-linecap="round"/>
+        <polygon points="298,173 297,170 301,170" fill="#6a9a7a"/>
+        <!-- Speech bubble -->
+        <ellipse cx="260" cy="30" rx="36" ry="14" fill="white" stroke="#aaa" stroke-width="1"/>
+        <polygon points="252,42 248,52 258,44" fill="white" stroke="#aaa" stroke-width="1"/>
+        <text x="260" y="34" text-anchor="middle" font-size="7.5" fill="#333" font-family="sans-serif">Oh! It's interactive!</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-relieved"></span><span class="emotion-label">Relieved → Delighted</span></div>
+      <div class="panel-caption">Client opens the link directly in browser, orbits the model without any signup. Marco gets a reply: "This looks great — exactly what I needed to see."</div>
+      <div class="panel-quote">"Oh this is actually interactive."</div>
+    </div>
+
+  </div><!-- end storyboard -->
+</section>
+
+<div class="separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PERSONA B: LENA PARK -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<section>
+  <div class="persona-header">
+    <div class="persona-label">Persona B</div>
+    <div class="persona-name">Lena Park, 27</div>
+    <div class="persona-role">Frontend Developer · Berlin, Germany</div>
+    <div class="scenario">Scenario: Embedding a 3D model into a Webflow portfolio page via iframe</div>
+  </div>
+
+  <div class="storyboard">
+
+    <!-- PANEL 1 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">1</span><span class="panel-phase">Problem</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Code editor background -->
+        <rect x="10" y="10" width="200" height="190" rx="4" fill="#1a1a18"/>
+        <text x="20" y="30" font-size="7" fill="#555" font-family="monospace">&lt;iframe</text>
+        <text x="28" y="42" font-size="7" fill="#7a9a6a" font-family="monospace">src="https://sketchfab.com</text>
+        <text x="28" y="54" font-size="7" fill="#7a9a6a" font-family="monospace">  /embed/model-id"</text>
+        <text x="28" y="66" font-size="7" fill="#8a8a7a" font-family="monospace">width="640"</text>
+        <text x="28" y="78" font-size="7" fill="#8a8a7a" font-family="monospace">height="480"</text>
+        <text x="20" y="90" font-size="7" fill="#555" font-family="monospace">&gt;&lt;/iframe&gt;</text>
+        <!-- Cursor blinking -->
+        <rect x="20" y="100" width="6" height="10" fill="#fff" opacity="0.8"/>
+        <!-- Sketchfab result window -->
+        <rect x="188" y="10" width="148" height="190" rx="4" fill="#f8f8f4" stroke="#ccc" stroke-width="1"/>
+        <!-- Result: blurred 3D -->
+        <rect x="200" y="28" width="124" height="90" rx="3" fill="#e0e0da"/>
+        <rect x="220" y="45" width="36" height="30" rx="2" fill="#ccc" opacity="0.5"/>
+        <rect x="268" y="50" width="28" height="22" rx="2" fill="#ccc" opacity="0.5"/>
+        <!-- Paywall overlay -->
+        <rect x="196" y="50" width="136" height="70" rx="4" fill="white" opacity="0.95" stroke="#e0e0da" stroke-width="1"/>
+        <text x="264" y="72" text-anchor="middle" font-size="8.5" fill="#111" font-family="sans-serif" font-weight="bold">Upgrade to Pro</text>
+        <text x="264" y="84" text-anchor="middle" font-size="7" fill="#666" font-family="sans-serif">Embedding requires a</text>
+        <text x="264" y="94" text-anchor="middle" font-size="7" fill="#666" font-family="sans-serif">paid account.</text>
+        <rect x="224" y="100" width="80" height="16" rx="4" fill="#e05a28"/>
+        <text x="264" y="111" text-anchor="middle" font-size="7.5" fill="white" font-family="sans-serif">See pricing →</text>
+        <!-- Lena figure (frustrated) -->
+        <circle cx="264" cy="155" r="16" fill="white" stroke="#111" stroke-width="1.5"/>
+        <circle cx="258" cy="151" r="2" fill="#111"/>
+        <circle cx="270" cy="151" r="2" fill="#111"/>
+        <path d="M258 160 Q264 157 270 160" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+        <rect x="252" y="172" width="24" height="28" rx="4" fill="white" stroke="#111" stroke-width="1.5"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-skeptical"></span><span class="emotion-label">Frustrated</span></div>
+      <div class="panel-caption">Tries to embed a model via Sketchfab iframe. Gets blocked by a paywall — embedding requires a Pro subscription. Her model is on another platform.</div>
+      <div class="panel-quote">"The free embed is the whole point."</div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">2</span><span class="panel-phase">Discovers Postmodel</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Browser -->
+        <rect x="10" y="10" width="326" height="190" rx="5" fill="white" stroke="#111" stroke-width="1.5"/>
+        <rect x="10" y="10" width="326" height="26" rx="4" fill="#eee"/>
+        <rect x="10" y="28" width="326" height="8" fill="#eee"/>
+        <!-- Browser tabs -->
+        <rect x="14" y="12" width="60" height="16" rx="3" fill="white" stroke="#ccc" stroke-width="0.8"/>
+        <text x="44" y="23" text-anchor="middle" font-size="7" fill="#333" font-family="sans-serif">Reddit</text>
+        <rect x="76" y="12" width="60" height="16" rx="3" fill="#eee" stroke="none"/>
+        <text x="106" y="23" text-anchor="middle" font-size="7" fill="#888" font-family="sans-serif">GitHub</text>
+        <!-- Reddit-style post -->
+        <rect x="14" y="44" width="318" height="4" rx="2" fill="#ff4500" opacity="0.15"/>
+        <text x="24" y="58" font-size="7.5" fill="#888" font-family="sans-serif">r/webdev · Posted by u/threx_dev · 12 hours ago</text>
+        <text x="24" y="72" font-size="9" fill="#111" font-family="sans-serif" font-weight="bold">Best free 3D model viewer for embedding in portfolio? Sketchfab paywall is brutal</text>
+        <text x="24" y="86" font-size="7.5" fill="#555" font-family="sans-serif">I'm a frontend dev and just need a clean iframe embed for my Webflow portfolio. Nothing fancy.</text>
+        <!-- Comment highlighted -->
+        <rect x="24" y="96" width="308" height="68" rx="5" fill="#f0f8f0" stroke="#6aaa7a" stroke-width="1.2"/>
+        <text x="34" y="110" font-size="7.5" fill="#555" font-family="sans-serif">u/spatial_nik · <tspan fill="#6aaa7a">Recommended</tspan></text>
+        <text x="34" y="123" font-size="8.5" fill="#111" font-family="sans-serif" font-weight="bold">Check Postmodel — free iframe, no branding, WebGPU quality.</text>
+        <text x="34" y="135" font-size="7.5" fill="#555" font-family="sans-serif">Supports GLB, OBJ, FBX, STEP. I tested it with a 12MB file and it just worked.</text>
+        <text x="34" y="147" font-size="8" fill="#1a73e8" font-family="sans-serif" text-decoration="underline">postmodel.app</text>
+        <text x="34" y="158" font-size="7" fill="#888" font-family="sans-serif">▲ 84 upvotes · Reply</text>
+        <!-- Lena cursor on link -->
+        <polygon points="170,147 176,158 173,156 173,164 170,164 170,156 167,158" fill="#111" opacity="0.5"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-cautious"></span><span class="emotion-label">Skeptical → Curious</span></div>
+      <div class="panel-caption">Finds a Reddit thread about 3D embedding alternatives. A comment with 84 upvotes recommends Postmodel specifically for free iframe embeds — she opens the link.</div>
+      <div class="panel-quote">"Let me see if this actually works before I commit."</div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">3</span><span class="panel-phase">Uploads</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- App window -->
+        <rect x="10" y="10" width="326" height="190" rx="5" fill="white" stroke="#111" stroke-width="1.5"/>
+        <rect x="10" y="10" width="326" height="28" rx="4" fill="#111"/>
+        <text x="26" y="27" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">Postmodel</text>
+        <!-- Drop zone (active state — file hovering) -->
+        <rect x="20" y="46" width="306" height="120" rx="6" fill="#f0f8f8" stroke="#4a9aaa" stroke-width="2" stroke-dasharray="8,4"/>
+        <!-- Upload area content -->
+        <circle cx="173" cy="90" r="22" fill="#e0f0f4" stroke="#4a9aaa" stroke-width="1.2"/>
+        <path d="M173 100 L173 78 M166 86 L173 78 L180 86" fill="none" stroke="#4a9aaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="173" y="118" text-anchor="middle" font-size="9" fill="#4a9aaa" font-family="sans-serif">Drop to upload</text>
+        <!-- Format badges -->
+        <g transform="translate(32, 136)">
+          <rect x="0" y="0" width="28" height="14" rx="7" fill="#111"/>
+          <text x="14" y="10" text-anchor="middle" font-size="7" fill="white" font-family="sans-serif">GLB</text>
+        </g>
+        <g transform="translate(64, 136)">
+          <rect x="0" y="0" width="28" height="14" rx="7" fill="#4a9aaa"/>
+          <text x="14" y="10" text-anchor="middle" font-size="7" fill="white" font-family="sans-serif">OBJ</text>
+        </g>
+        <g transform="translate(96, 136)">
+          <rect x="0" y="0" width="28" height="14" rx="7" fill="#e0e0da" stroke="#aaa" stroke-width="0.8"/>
+          <text x="14" y="10" text-anchor="middle" font-size="7" fill="#555" font-family="sans-serif">STL</text>
+        </g>
+        <g transform="translate(128, 136)">
+          <rect x="0" y="0" width="28" height="14" rx="7" fill="#e0e0da" stroke="#aaa" stroke-width="0.8"/>
+          <text x="14" y="10" text-anchor="middle" font-size="7" fill="#555" font-family="sans-serif">FBX</text>
+        </g>
+        <g transform="translate(160, 136)">
+          <rect x="0" y="0" width="32" height="14" rx="7" fill="#e0e0da" stroke="#aaa" stroke-width="0.8"/>
+          <text x="16" y="10" text-anchor="middle" font-size="7" fill="#555" font-family="sans-serif">STEP</text>
+        </g>
+        <!-- OBJ file being dragged -->
+        <rect x="250" y="32" width="46" height="56" rx="4" fill="white" stroke="#111" stroke-width="1.5" opacity="0.9" transform="rotate(-6, 273, 60)"/>
+        <rect x="272" y="28" width="28" height="22" rx="2" fill="#4a9aaa" transform="rotate(-6, 273, 60)"/>
+        <text x="273" y="70" text-anchor="middle" font-size="7" fill="#111" font-family="sans-serif" transform="rotate(-6, 273, 60)">.OBJ</text>
+        <text x="273" y="80" text-anchor="middle" font-size="6" fill="#555" font-family="sans-serif" transform="rotate(-6, 273, 60)">pavilion</text>
+        <!-- Lena thought bubble -->
+        <text x="26" y="180" font-size="7.5" fill="#888" font-family="sans-serif" font-style="italic">"What formats does this support?"</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-cautious"></span><span class="emotion-label">Cautious</span></div>
+      <div class="panel-caption">Drops an OBJ file onto the viewport. Format badges appear — she notices OBJ is supported. Drag zone activates visually with a blue border and "Drop to upload" state.</div>
+      <div class="panel-quote">"What formats does this support?"</div>
+    </div>
+
+    <!-- PANEL 4 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">4</span><span class="panel-phase">Edits</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Viewport -->
+        <rect x="10" y="10" width="218" height="190" rx="4" fill="#111"/>
+        <!-- Clean model in viewport -->
+        <g transform="translate(119, 105)">
+          <ellipse cx="0" cy="0" rx="55" ry="38" fill="#2a2a28" stroke="#404040" stroke-width="1"/>
+          <ellipse cx="0" cy="-10" rx="38" ry="26" fill="#3a3a36"/>
+          <ellipse cx="0" cy="-18" rx="22" ry="14" fill="#484844"/>
+          <ellipse cx="0" cy="-24" rx="10" ry="6" fill="#555"/>
+        </g>
+        <!-- Render mode toolbar -->
+        <rect x="20" y="180" width="200" height="16" rx="4" fill="#2a2a28"/>
+        <rect x="22" y="182" width="52" height="12" rx="3" fill="#fff" opacity="0.12"/>
+        <text x="48" y="191" text-anchor="middle" font-size="6.5" fill="white" font-family="sans-serif">Rendered ✓</text>
+        <text x="100" y="191" text-anchor="middle" font-size="6.5" fill="#777" font-family="sans-serif">Wireframe</text>
+        <text x="148" y="191" text-anchor="middle" font-size="6.5" fill="#777" font-family="sans-serif">Solid</text>
+        <text x="196" y="191" text-anchor="middle" font-size="6.5" fill="#777" font-family="sans-serif">Clay</text>
+        <!-- Sidebar -->
+        <rect x="232" y="10" width="104" height="190" rx="4" fill="#f0f0ea" stroke="#ccc" stroke-width="1"/>
+        <text x="240" y="28" font-size="7.5" fill="#888" font-family="sans-serif" font-weight="bold" letter-spacing="0.08em">MATERIAL</text>
+        <text x="240" y="44" font-size="7.5" fill="#555" font-family="sans-serif">Albedo</text>
+        <rect x="240" y="48" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="48" width="72" height="10" rx="3" fill="#888"/>
+        <text x="240" y="72" font-size="7.5" fill="#555" font-family="sans-serif">Roughness</text>
+        <rect x="240" y="76" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="76" width="44" height="10" rx="3" fill="#777"/>
+        <line x1="232" y1="100" x2="336" y2="100" stroke="#ccc" stroke-width="0.8"/>
+        <text x="240" y="114" font-size="7.5" fill="#888" font-family="sans-serif" font-weight="bold" letter-spacing="0.08em">LIGHTING</text>
+        <text x="240" y="130" font-size="7.5" fill="#555" font-family="sans-serif">Intensity</text>
+        <rect x="240" y="134" width="88" height="10" rx="3" fill="#ddd"/>
+        <rect x="240" y="134" width="64" height="10" rx="3" fill="#777"/>
+        <text x="240" y="156" font-size="7.5" fill="#555" font-family="sans-serif">SSGI</text>
+        <rect x="292" y="150" width="28" height="12" rx="6" fill="#111"/>
+        <circle cx="312" cy="156" r="5" fill="white"/>
+        <!-- Lena nod (neutral → pleased) -->
+        <circle cx="278" cy="180" r="10" fill="white" stroke="#888" stroke-width="1"/>
+        <circle cx="274" cy="177" r="1.5" fill="#555"/>
+        <circle cx="282" cy="177" r="1.5" fill="#555"/>
+        <path d="M274 183 Q278 186 282 183" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-pleased"></span><span class="emotion-label">Neutral → Pleased</span></div>
+      <div class="panel-caption">Switches to Rendered mode and checks the appearance. The model looks clean — no visible Postmodel branding in the viewport. She starts thinking about whether the embed will match.</div>
+      <div class="panel-quote">"I need this to look clean, not like a demo."</div>
+    </div>
+
+    <!-- PANEL 5 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">5</span><span class="panel-phase">Embeds</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Editor dimmed -->
+        <rect x="10" y="10" width="326" height="190" rx="4" fill="#e8e8e2" opacity="0.4"/>
+        <!-- Embed panel -->
+        <rect x="30" y="14" width="286" height="182" rx="8" fill="white" stroke="#111" stroke-width="1.5"/>
+        <rect x="30" y="14" width="286" height="32" rx="7" fill="#111"/>
+        <rect x="30" y="30" width="286" height="16" fill="#111"/>
+        <text x="173" y="34" text-anchor="middle" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">Share / Embed</text>
+        <!-- Tabs -->
+        <rect x="42" y="54" width="60" height="17" rx="4" fill="#e0e0da" stroke="#ccc" stroke-width="0.8"/>
+        <text x="72" y="65" text-anchor="middle" font-size="8" fill="#888" font-family="sans-serif">Link</text>
+        <rect x="106" y="54" width="60" height="17" rx="4" fill="#111"/>
+        <text x="136" y="65" text-anchor="middle" font-size="8" fill="white" font-family="sans-serif">Embed ↗</text>
+        <!-- Dimensions -->
+        <text x="42" y="84" font-size="7.5" fill="#888" font-family="sans-serif" font-weight="bold">DIMENSIONS</text>
+        <rect x="42" y="88" width="72" height="16" rx="3" fill="#f0f0ea" stroke="#ccc" stroke-width="1"/>
+        <text x="78" y="99" text-anchor="middle" font-size="7.5" fill="#555" font-family="sans-serif">640</text>
+        <text x="118" y="99" font-size="7.5" fill="#aaa" font-family="sans-serif">×</text>
+        <rect x="126" y="88" width="72" height="16" rx="3" fill="#f0f0ea" stroke="#ccc" stroke-width="1"/>
+        <text x="162" y="99" text-anchor="middle" font-size="7.5" fill="#555" font-family="sans-serif">480</text>
+        <!-- iframe code block -->
+        <rect x="42" y="112" width="260" height="52" rx="4" fill="#1a1a18"/>
+        <text x="52" y="126" font-size="7" fill="#7a9a6a" font-family="monospace">&lt;iframe</text>
+        <text x="60" y="137" font-size="7" fill="#8a9a7a" font-family="monospace">src="https://postmodel.app/embed/a8k3n"</text>
+        <text x="60" y="148" font-size="7" fill="#8a8a7a" font-family="monospace">width="640" height="480" frameborder="0"</text>
+        <text x="52" y="158" font-size="7" fill="#7a9a6a" font-family="monospace">&gt;&lt;/iframe&gt;</text>
+        <!-- Copy button -->
+        <rect x="238" y="170" width="64" height="20" rx="4" fill="#111"/>
+        <text x="270" y="183" text-anchor="middle" font-size="8" fill="white" font-family="sans-serif">Copy iframe</text>
+        <!-- Check mark copied -->
+        <text x="42" y="182" font-size="7.5" fill="#4a8a5a" font-family="sans-serif">✓ Copied to clipboard</text>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-focused"></span><span class="emotion-label">Focused</span></div>
+      <div class="panel-caption">Opens the embed panel (it was buried in the sidebar — slightly hard to find). Copies the iframe snippet. No branding option visible — she's unsure if Postmodel chrome will appear in the embed.</div>
+      <div class="panel-quote">"Is there a way to hide the Postmodel branding?"</div>
+    </div>
+
+    <!-- PANEL 6 -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-num">6</span><span class="panel-phase">Outcome</span></div>
+      <svg viewBox="0 0 346 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- Webflow browser frame -->
+        <rect x="10" y="10" width="326" height="190" rx="5" fill="white" stroke="#111" stroke-width="1.5"/>
+        <rect x="10" y="10" width="326" height="24" rx="4" fill="#f0f0ea"/>
+        <rect x="10" y="28" width="326" height="6" fill="#f0f0ea"/>
+        <!-- Favicon + URL -->
+        <circle cx="28" cy="22" r="6" fill="#4a4ac4" opacity="0.6"/>
+        <rect x="44" y="16" width="200" height="12" rx="6" fill="white" stroke="#ddd" stroke-width="0.8"/>
+        <text x="60" y="25" font-size="7" fill="#666" font-family="sans-serif">lenapark.design/portfolio</text>
+        <!-- Portfolio page layout -->
+        <text x="30" y="54" font-size="11" fill="#111" font-family="sans-serif" font-weight="bold">Spatial UI Design</text>
+        <text x="30" y="68" font-size="7.5" fill="#888" font-family="sans-serif">Interactive 3D work — hover to explore</text>
+        <!-- Embedded model frame -->
+        <rect x="30" y="76" width="200" height="110" rx="4" fill="#1a1a18" stroke="#333" stroke-width="1"/>
+        <!-- Model inside embed -->
+        <g transform="translate(130, 130)">
+          <ellipse cx="0" cy="0" rx="44" ry="32" fill="#2a2a28"/>
+          <ellipse cx="0" cy="-8" rx="30" ry="22" fill="#3a3a36"/>
+          <ellipse cx="0" cy="-14" rx="18" ry="12" fill="#484844"/>
+        </g>
+        <!-- Orbit arrows on embedded model -->
+        <path d="M36 84 Q44 76 52 82" fill="none" stroke="#5a9a6a" stroke-width="1.2" stroke-linecap="round"/>
+        <polygon points="51,79 52,82 49,81" fill="#5a9a6a"/>
+        <!-- No branding watermark = WIN -->
+        <text x="130" y="182" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">No Postmodel UI visible ✓</text>
+        <!-- Sidebar on portfolio -->
+        <rect x="244" y="54" width="80" height="132" rx="4" fill="#f8f8f4" stroke="#e0e0da" stroke-width="1"/>
+        <text x="284" y="72" text-anchor="middle" font-size="7" fill="#888" font-family="sans-serif">Next project →</text>
+        <rect x="254" y="80" width="60" height="44" rx="3" fill="#e8e8e2"/>
+        <rect x="254" y="128" width="60" height="44" rx="3" fill="#e8e8e2"/>
+        <!-- Lena (satisfied) -->
+        <circle cx="284" cy="178" r="13" fill="white" stroke="#111" stroke-width="1.5"/>
+        <circle cx="279" cy="174" r="2" fill="#111"/>
+        <circle cx="289" cy="174" r="2" fill="#111"/>
+        <path d="M278 181 Q284 186 290 181" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="emotion-bar"><span class="emotion-dot emotion-relieved"></span><span class="emotion-label">Tense → Satisfied</span></div>
+      <div class="panel-caption">Pastes the iframe into Webflow. The model renders cleanly with no Postmodel branding visible. She checks the mobile preview — renders well. Portfolio live within minutes.</div>
+      <div class="panel-quote">"Clean. That's actually exactly what I needed."</div>
+    </div>
+
+  </div><!-- end storyboard -->
+</section>
+
+</body>
+</html>
